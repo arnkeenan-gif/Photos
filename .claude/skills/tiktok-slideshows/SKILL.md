@@ -44,7 +44,7 @@ The weekly scheduled task runs this unattended. Nobody is there to answer questi
 
 1. Run `git fetch origin` and check out the branch named in the task prompt, so you work from the latest state.
 2. Do the setup check. If config still has TODOs, the API check fails, or there are fewer than 8 tagged images, do not post anything. Write the reason to `slideshows/AUTOPILOT_BLOCKED.md`, commit, push and stop.
-3. Run `python3 $S/post.py upcoming` to see what is already scheduled. Fill every empty slot for the next 7 days. Slots come from `posting.times` × `posting.days` in config, per account, and are capped by `posting.max_per_day`.
+3. Run `python3 $S/post.py upcoming` to see what is already scheduled. Before writing anything new, handle every entry in `planned` with status `draft` (rendered but never submitted) or `failed`. Fix and submit it if its slot is still ahead; otherwise give it a new slot. Then fill every slot in `free_slots`. Slots come from `posting.times` × `posting.days` in config, per account, and are capped by `posting.max_per_day`.
 4. For each empty slot, run Workflow A steps 1-6 with `scheduled_at` set to the slot. Use a different format for each post in the week.
 5. Run `python3 $S/library.py scan` to refresh usage counts.
 6. Commit `slideshows/` (specs, post.json files, library.json) with a message like `slideshows: schedule week of 2026-12-07 (7 posts)`, then push.
@@ -94,6 +94,25 @@ The weekly scheduled task runs this unattended. Nobody is there to answer questi
 | `device_height`, `device_y` | screenshot height and vertical centre (fractions) for `device` | 0.66, 0.62 |
 
 Image paths resolve relative to the spec folder, then the repo root, then `slideshows/`, then each library dir.
+
+## Posting service: Upload-Post
+
+`post.py` talks to Upload-Post (`api.upload-post.com`). Upload-Post states that it runs an approved TikTok Content Posting API integration, so posts can be public. The account setup lives in `slideshows/SETUP.md`.
+
+- **Auth.** The `Authorization: Apikey …` header is a network secret on the cloud environment, and the proxy injects it, so the script sends a placeholder. Outside the cloud, set `UPLOAD_POST_API_KEY`. If `check` returns 401, the key is missing or wrong. Tell the user; don't hunt for a key.
+- **Accounts.** One Upload-Post *profile* holds one TikTok account. `config.posting.accounts` maps a short name (`main`) to the profile username. A spec picks one with `"account"`.
+- **What `submit` sends:**
+  - photos as a multipart upload
+  - `tiktok_title` (the spec's `title`) and `tiktok_description` (the spec's `caption`)
+  - `privacy_level`, plus `post_mode=DIRECT_POST` (or `MEDIA_UPLOAD` with `--draft`)
+  - `auto_add_music`, `disable_comment`, `photo_cover_index` and `tiktok_is_ai_generated`
+  - `disable_inbox_fallback=true`, so hitting the daily cap fails loudly instead of silently landing in the TikTok inbox
+  - the "your brand" disclosure (`disclose_commercial` + `brand_organic_toggle`) when `disclose_brand` is set
+  - `scheduled_date` in UTC
+  - an `Idempotency-Key`, so a retried request can't double-post
+- **First post on a new account.** Send it with `--private` (SELF_ONLY), check it in the TikTok app, then delete it and schedule public posts.
+- **Status.** `submit` stores `job_id` (scheduled) or `request_id` (immediate) in `post.json`. `status` fills in `tiktok_url` once the post is live. To change a scheduled post: `cancel`, edit, re-render, `submit`.
+- **Limits.** Upload-Post allows 6 posts per minute and 15 per day per TikTok account. Keep well under that.
 
 ## Posting rules
 

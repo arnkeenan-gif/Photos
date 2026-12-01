@@ -12,20 +12,46 @@
     ],
     "voice": "casual and direct, like a friend who's good at this texting advice; lowercase is fine",
     "banned_words": [
-      "game-changer", "game changer", "unlock", "elevate", "seamless", "seamlessly", "revolutionize",
-      "delve", "journey", "embark", "supercharge", "unleash", "effortlessly", "leverage",
-      "in today's fast-paced world", "let's dive in", "look no further"
+      "game-changer",
+      "game changer",
+      "unlock",
+      "elevate",
+      "seamless",
+      "seamlessly",
+      "revolutionize",
+      "delve",
+      "journey",
+      "embark",
+      "supercharge",
+      "unleash",
+      "effortlessly",
+      "leverage",
+      "in today's fast-paced world",
+      "let's dive in",
+      "look no further"
     ]
   },
-  "library_dirs": ["library"],
+  "library_dirs": [
+    "library"
+  ],
   "posting": {
-    "service": "TODO",
+    "service": "upload-post",
     "timezone": "Europe/Copenhagen",
     "accounts": {
-      "main": "TODO: the account/profile identifier at the posting service"
+      "main": "TODO: your Upload-Post profile username (post.py check lists them)"
     },
-    "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
-    "times": ["19:00"],
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "times": [
+      "19:00"
+    ],
     "max_per_day": 2,
     "privacy": "PUBLIC_TO_EVERYONE",
     "allow_comments": true,
@@ -36,7 +62,7 @@
     "text_style": "outline",
     "font": "bold",
     "size": 62,
-    "position": 0.30,
+    "position": 0.3,
     "background": "#111111"
   }
 }
