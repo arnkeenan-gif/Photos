@@ -1,0 +1,42 @@
+{
+  "app": {
+    "name": "TODO: your app's name",
+    "what_it_does": "TODO: one or two plain sentences on what the app does and the problem it solves",
+    "audience": "TODO: who it's for, e.g. 'small creators who struggle to write the first line of a video'",
+    "true_facts": [
+      "TODO: facts the slideshows may state, e.g. 'free on iOS', 'has a library of 500 hook templates'. Nothing outside this list gets claimed."
+    ],
+    "store_link_text": "free on the app store",
+    "topics": [
+      "TODO: 3-8 subjects the audience cares about that the slideshows can teach, e.g. 'writing hooks', 'growing from 0 followers'"
+    ],
+    "voice": "casual and direct, like a friend who's good at this texting advice; lowercase is fine",
+    "banned_words": [
+      "game-changer", "game changer", "unlock", "elevate", "seamless", "seamlessly", "revolutionize",
+      "delve", "journey", "embark", "supercharge", "unleash", "effortlessly", "leverage",
+      "in today's fast-paced world", "let's dive in", "look no further"
+    ]
+  },
+  "library_dirs": ["library"],
+  "posting": {
+    "service": "TODO",
+    "timezone": "Europe/Copenhagen",
+    "accounts": {
+      "main": "TODO: the account/profile identifier at the posting service"
+    },
+    "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+    "times": ["19:00"],
+    "max_per_day": 2,
+    "privacy": "PUBLIC_TO_EVERYONE",
+    "allow_comments": true,
+    "auto_add_music": true,
+    "is_aigc": false
+  },
+  "style": {
+    "text_style": "outline",
+    "font": "bold",
+    "size": 62,
+    "position": 0.30,
+    "background": "#111111"
+  }
+}

@@ -1,0 +1,4 @@
+# Rendered slides are rebuilt from spec.json on demand; keep git small.
+posts/*/slide-*.jpg
+posts/*/preview.jpg
+.contact/
